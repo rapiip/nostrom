@@ -81,14 +81,18 @@ export function Lookup() {
   const hasVaultNames = book.some((e) => e.kind === "vault");
 
   return (
-    <div className="flex w-full max-w-xl flex-col gap-5">
-      <div>
-        <h1 className="font-display text-[22px] font-medium tracking-[-0.02em] text-text">Open a vault</h1>
-        <p className="mt-1.5 text-[13px] leading-relaxed text-text-dim">
-          Paste a vault address, or type the name you gave it. Watching is public, so no wallet is
-          needed.
-        </p>
-      </div>
+    <div className="grid gap-x-14 gap-y-8 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)]">
+      {/* Primary column: the one decision this page exists for. The right
+          column absorbs the lists that used to stack below the form and left
+          most of a 1440px viewport empty. */}
+      <div className="flex min-w-0 flex-col gap-5">
+        <div>
+          <h1 className="font-display text-[22px] font-medium tracking-[-0.02em] text-text">Open a vault</h1>
+          <p className="mt-1.5 text-[13px] leading-relaxed text-text-dim">
+            Paste a vault address, or type the name you gave it. Watching is public, so no wallet is
+            needed.
+          </p>
+        </div>
 
       <Panel>
         <PanelHeader title="Find a vault" />
@@ -195,15 +199,18 @@ export function Lookup() {
         </PanelBody>
       </Panel>
 
-      <RecentVaults chainId={wallet.chainId} chainName={wallet.chainName} />
-
-      <SavedNames chainId={wallet.chainId} chainName={wallet.chainName} entries={book} />
-
       <Notice tone="info" title="How vaults are verified">
         Every address is checked against the factory registry. A vault deployed some other way can
         still be watched and executed here, but it is clearly marked as unverified so a look-alike
         contract cannot pass as the real thing.
       </Notice>
+      </div>
+
+      <aside className="flex min-w-0 flex-col gap-5" aria-label="Recently opened and saved vaults">
+        <RecentVaults chainId={wallet.chainId} chainName={wallet.chainName} />
+
+        <SavedNames chainId={wallet.chainId} chainName={wallet.chainName} entries={book} />
+      </aside>
     </div>
   );
 }

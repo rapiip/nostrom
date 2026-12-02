@@ -36,8 +36,8 @@ export function Panel({
       className={clsx(
         "rounded-md border",
         inset
-          ? "border-line bg-ink-800 shadow-[inset_0_1px_2px_rgba(0,0,0,0.35)]"
-          : "border-line bg-ink-900 shadow-[0_2px_8px_rgba(0,0,0,0.35),inset_0_1px_0_rgba(255,255,255,0.02)]",
+          ? "border-line bg-ink-850"
+          : "border-line bg-ink-900",
         className,
       )}
     >
@@ -60,12 +60,12 @@ export function PanelHeader({
   return (
     <div
       className={clsx(
-        "flex flex-wrap items-start justify-between gap-x-6 gap-y-3 border-b border-line px-4 py-3.5 sm:px-5",
+        "flex flex-wrap items-start justify-between bg-ink-850/60 gap-x-6 gap-y-3 border-b border-line px-4 py-3.5 sm:px-5",
         className,
       )}
     >
       <div className="min-w-0">
-        <h2 className="text-[15px] font-medium tracking-[-0.01em] text-text">{title}</h2>
+        <h2 className="font-display text-lg font-semibold tracking-tight text-text">{title}</h2>
         {description && (
           <p className="mt-1 max-w-prose text-[13px] leading-relaxed text-text-dim">{description}</p>
         )}
@@ -258,11 +258,11 @@ export function EmptyState({
   return (
     <div className={clsx("flex flex-col items-center px-6 py-14 text-center", className)}>
       {icon && (
-        <div className="mb-4 flex size-12 items-center justify-center rounded-full border border-line-strong bg-ink-850 text-text-dim shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_2px_8px_rgba(0,0,0,0.4)]">
+        <div className="mb-5 flex size-14 items-center justify-center rounded-md border border-line-strong bg-ink-850 text-text-dim">
           {icon}
         </div>
       )}
-      <p className="text-[15px] font-medium text-text">{title}</p>
+      <p className="font-display text-2xl font-semibold tracking-tight text-text">{title}</p>
       {description && (
         <p className="mt-2 max-w-md text-[13px] leading-relaxed text-text-dim">{description}</p>
       )}
@@ -313,7 +313,7 @@ export function Notice({
   return (
     <div
       className={clsx(
-        "rounded border px-4 py-3.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.02)]",
+        "rounded border px-4 py-3.5",
         tones[tone],
         className,
       )}

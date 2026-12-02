@@ -23,7 +23,7 @@ import {
   Stat,
 } from "@/components/ui/Panel";
 import { TransactionDialog, TxInlineStatus } from "@/components/web3/TransactionDialog";
-import { WalletGate } from "@/components/web3/WalletGate";
+import { ConnectButton } from "@/components/web3/ConnectButton";
 import { useState } from "react";
 
 /**
@@ -39,14 +39,7 @@ import { useState } from "react";
  */
 export function Keeper() {
   useDocumentTitle("Keeper scan");
-  return (
-    <WalletGate
-      requireFactory
-      intent="The keeper scan queries the factory registry, and firing a switch is a transaction."
-    >
-      <KeeperInner />
-    </WalletGate>
-  );
+  return <KeeperInner />;
 }
 
 function KeeperInner() {
@@ -77,6 +70,33 @@ function KeeperInner() {
 
   return (
     <div className="flex flex-col gap-6">
+      {wallet.isFactoryMissing && (
+        <Notice tone="warn" title="No factory on this network">
+          The registry scan needs a configured factory. Switch to a supported network, or open a
+          vault by address to inspect it directly.
+        </Notice>
+      )}
+
+      {wallet.status === "no-wallet" || wallet.status === "disconnected" ? (
+        <Notice tone="info" title="Read-only scan">
+          You can inspect executable vaults without a wallet. Connect one to execute a rescue.
+          <div className="mt-3">
+            <ConnectButton size="sm" />
+          </div>
+        </Notice>
+      ) : null}
+      {wallet.status === "wrong-network" && (
+        <Notice tone="warn" title="Wrong network">
+          Scan results use {wallet.chainName ?? `chain ${wallet.chainId}`}. Switch to a supported
+          network before executing any vault.
+          <div className="mt-3">
+            <Button variant="secondary" size="sm" loading={wallet.isSwitching} onClick={wallet.switchToDefault}>
+              Switch network
+            </Button>
+          </div>
+        </Notice>
+      )}
+
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="font-display text-[22px] font-medium tracking-[-0.02em] text-text">Keeper scan</h1>
@@ -205,6 +225,7 @@ function KeeperInner() {
                     setExecuting(v.address);
                     setTarget(v);
                   }}
+                  canExecute={wallet.status === "connected" && !wallet.isFactoryMissing}
                   busy={actions.tx.isBusy && executing === v.address}
                   status={
                     executing === v.address && actions.tx.phase !== "idle" ? (
@@ -292,12 +313,14 @@ function KeeperRow({
   view,
   chainId,
   onExecute,
+  canExecute,
   busy,
   status,
 }: {
   view: VaultView;
   chainId: number;
   onExecute: () => void;
+  canExecute: boolean;
   busy: boolean;
   status: React.ReactNode;
 }) {
@@ -352,6 +375,8 @@ function KeeperRow({
               size="sm"
               icon={<Broadcast size={13} aria-hidden />}
               loading={busy}
+              disabled={!canExecute}
+              title={canExecute ? undefined : "Connect a wallet on a supported network to execute"}
               onClick={onExecute}
             >
               Execute

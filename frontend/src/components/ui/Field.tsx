@@ -133,7 +133,6 @@ export function Input({ suffix, invalid, mono = false, className, ...rest }: Inp
     <div
       className={clsx(
         "flex items-center gap-2 rounded border bg-ink-800 transition-all duration-150",
-        "shadow-[inset_0_1px_2px_rgba(0,0,0,0.35)]",
         "focus-within:border-signal focus-within:ring-1 focus-within:ring-signal/30",
         showInvalid
           ? "border-danger focus-within:border-danger focus-within:ring-danger/30"
@@ -199,7 +198,7 @@ export function SegmentedGroup({
             className={clsx(
               "cursor-pointer rounded border px-3.5 py-2.5 text-left transition-all duration-150",
               selected
-                ? "border-signal bg-signal/[0.08] text-text shadow-[inset_0_1px_0_rgba(125,211,160,0.2)]"
+                ? "border-signal bg-signal/[0.08] text-text"
                 : "border-line-strong bg-ink-800 text-text-dim hover:border-text-faint hover:text-text hover:bg-ink-750",
             )}
           >
@@ -207,7 +206,7 @@ export function SegmentedGroup({
               <span className="block text-[13px] font-medium">{opt.label}</span>
               {selected && (
                 <span
-                  className="size-1.5 shrink-0 rounded-full bg-signal shadow-[0_0_6px_rgba(125,211,160,0.8)]"
+                  className="size-1.5 shrink-0 rounded-full bg-signal"
                   aria-hidden
                 />
               )}

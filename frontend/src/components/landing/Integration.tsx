@@ -115,7 +115,7 @@ export function Integration() {
 function Bullet({ children }: { children: React.ReactNode }) {
   return (
     <li className="flex items-start gap-2.5">
-      <span className="mt-[7px] size-1 shrink-0 rounded-full bg-signal" aria-hidden />
+      <span className="mt-[7px] size-1 shrink-0 rounded-full bg-text-faint" aria-hidden />
       <span className="leading-relaxed">{children}</span>
     </li>
   );
@@ -123,7 +123,7 @@ function Bullet({ children }: { children: React.ReactNode }) {
 
 function CodeBlock() {
   return (
-    <figure className="m-0 overflow-hidden rounded-md border border-line bg-ink-900 shadow-[0_4px_24px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.02)]">
+    <figure className="m-0 overflow-hidden rounded-md border border-line bg-ink-900">
       <div className="flex items-center justify-between gap-4 border-b border-line py-1.5 pr-2 pl-4">
         <figcaption className="label truncate">agent.js</figcaption>
         <div className="flex items-center gap-3">
@@ -182,8 +182,9 @@ function CodeBlock() {
   );
 }
 
-/* Minimal syntax colouring. Only three hues, all already in the palette; a
-   full highlighter would add a dependency and a rainbow. */
+/* Achromatic syntax colouring: hierarchy comes from lightness, not hue. The
+   design system reserves green and amber for vault state; lending them to
+   keywords and strings made the palette decorative. */
 const Ln = ({ children, indent = 0 }: { children?: React.ReactNode; indent?: number }) => (
   <span className="block min-h-[1.75em] whitespace-pre">
     {"  ".repeat(indent)}
@@ -191,13 +192,13 @@ const Ln = ({ children, indent = 0 }: { children?: React.ReactNode; indent?: num
   </span>
 );
 const K = ({ children }: { children: React.ReactNode }) => (
-  <span className="text-signal">{children}</span>
+  <span className="font-medium text-text">{children}</span>
 );
 const S = ({ children }: { children: React.ReactNode }) => (
-  <span className="text-warn">{children}</span>
+  <span className="text-text-dim">{children}</span>
 );
 const N = ({ children }: { children: React.ReactNode }) => (
-  <span className="text-warn">{children}</span>
+  <span className="text-text-dim">{children}</span>
 );
 const F = ({ children }: { children: React.ReactNode }) => (
   <span className="text-text">{children}</span>
@@ -230,8 +231,8 @@ export function Footer() {
         <div className="grid gap-x-12 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
           <div className="sm:col-span-2 lg:col-span-1">
             <Link to="/" className="inline-flex min-h-[44px] items-center gap-2.5 no-underline">
-              <Logo className="h-4 w-auto text-white" />
-              <span className="font-display text-[15px] font-semibold tracking-[-0.01em] text-text">Nostrom</span>
+              <Logo className="h-5 w-auto text-text" />
+              <span className="font-display text-[20px] font-semibold tracking-[-0.01em] text-text">Nostrom</span>
             </Link>
             <p className="mt-2 max-w-[34ch] text-[13px] leading-relaxed text-text-dim">
               Fail-safe vaults for autonomous agent treasuries. Silence is the trigger.

@@ -87,7 +87,7 @@ export function Dialog({
       aria-labelledby={titleId}
       aria-describedby={description ? descId : undefined}
       className={clsx(
-        "m-auto w-[calc(100vw-2rem)] bg-transparent p-0 text-text backdrop:bg-ink-950/80",
+        "m-auto w-[calc(100vw-2rem)] bg-transparent p-0 text-text backdrop:bg-black/55",
         // Backdrop blur is used once, here, where it genuinely isolates the
         // foreground rather than as a decorative glass effect.
         "backdrop:backdrop-blur-[2px]",

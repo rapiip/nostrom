@@ -53,7 +53,7 @@ export function Reference() {
       <main id="main">
         {/* --- Masthead --- */}
         <header className="border-b border-line pt-28 pb-12 sm:pt-32">
-          <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
+          <div className="mx-auto max-w-[1440px] px-5 sm:px-8">
             <Link
               to="/"
               className="inline-flex min-h-[32px] cursor-pointer items-center gap-2 text-[13px] text-text-dim no-underline transition-colors hover:text-text"
@@ -65,7 +65,7 @@ export function Reference() {
             <div className="mt-6 lg:grid lg:grid-cols-12 lg:items-end lg:gap-x-16">
               <div className="lg:col-span-7">
                 <Label>Reference</Label>
-                <h1 className="display mt-4 text-[clamp(1.9rem,3.6vw,2.6rem)] text-text">
+                <h1 className="display mt-4 max-w-[16ch] text-[clamp(2.6rem,5.2vw,5.2rem)] text-text">
                   Permissions, parameters and costs.
                 </h1>
               </div>
@@ -168,7 +168,7 @@ export function Reference() {
           <dl className="grid gap-x-14 sm:grid-cols-2">
             {SAFETY.map((p, i) => (
               <div key={p.tag} className="flex gap-4 border-t border-line py-4">
-                <span className="tnum pt-px text-[11px] text-signal/70" aria-hidden>
+                <span className="tnum pt-px text-[11px] text-signal" aria-hidden>
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <div className="min-w-0">
@@ -358,13 +358,13 @@ function Block({
 }) {
   return (
     <section id={id} className="border-b border-line py-14 sm:py-16">
-      <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
+      <div className="mx-auto max-w-[1440px] px-5 sm:px-8">
         <div className="lg:grid lg:grid-cols-12 lg:items-end lg:gap-x-16">
           <div className="lg:col-span-7">
             <div className="flex items-center gap-3">
               <span className="tnum text-[11px] font-medium text-signal">{index}</span>
               <span className="h-px w-8 bg-line-strong" aria-hidden />
-              <h2 className="text-[15px] font-medium text-text">{title}</h2>
+              <h2 className="font-display text-3xl font-semibold tracking-tight text-text">{title}</h2>
             </div>
           </div>
           <p className="mt-3 max-w-[62ch] text-[13px] leading-relaxed text-text-dim lg:col-span-5 lg:mt-0">

@@ -5,6 +5,7 @@ import { List, X } from "@phosphor-icons/react";
 import { Logo } from "./Logo";
 import { BuiltOnBotChain } from "@/components/web3/BuiltOnBotChain";
 import { buttonClass } from "@/components/ui/Button";
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
 
 /**
  * Public navigation, shared by the landing page and /reference.
@@ -134,20 +135,20 @@ export function Nav() {
           "fixed inset-x-0 top-0 z-50 transition-colors duration-300",
           scrolled || mobileOpen || !onLanding
             ? "border-b border-line bg-ink-950/92 backdrop-blur-sm"
-            : "border-b border-transparent",
+            : "border-b border-line bg-ink-950",
         )}
       >
-        <div className="mx-auto flex h-16 max-w-[1240px] items-center gap-8 px-5 sm:px-8">
+        <div className="mx-auto flex h-16 max-w-[1520px] items-center gap-8 px-5 sm:px-8">
           <Link
             to="/"
             className="flex h-11 shrink-0 items-center gap-2.5 no-underline"
             aria-label="Nostrom home"
           >
-            <Logo className="h-4 w-auto text-white" />
-            <span className="font-display text-[15px] font-semibold tracking-[-0.01em] text-text">Nostrom</span>
+            <Logo className="h-5 w-auto text-text" />
+            <span className="font-display text-[20px] font-semibold tracking-[-0.01em] text-text">Nostrom</span>
           </Link>
 
-          <nav aria-label="Sections" className="hidden items-center gap-5 lg:flex">
+          <nav aria-label="Sections" className="mx-auto hidden items-center gap-5 lg:flex">
             {SECTIONS.map((s) =>
               sectionLink(s.id, s.label, (isActive) =>
                 clsx(
@@ -173,14 +174,7 @@ export function Nav() {
           </nav>
 
           <div className="ml-auto flex items-center gap-2 sm:gap-3">
-            {/* Wrapped rather than given `hidden md:inline-flex` directly: the
-                chip's own base class sets `inline-flex`, and since both are
-                display utilities the winner is decided by stylesheet order, not
-                class order. A wrapper owns the breakpoint with nothing to clash. */}
-            <div className="hidden md:block">
-              <BuiltOnBotChain />
-            </div>
-
+            <ThemeToggle />
             <Link to="/app" className={buttonClass({ variant: "primary", size: "md" })}>
               Launch app
             </Link>

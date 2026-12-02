@@ -2,7 +2,7 @@ import { clsx } from "clsx";
 import { useEffect, useMemo } from "react";
 import { Link, useParams } from "react-router-dom";
 import { isAddress, getAddress, type Address } from "viem";
-import { ArrowLeft, MagnifyingGlass } from "@phosphor-icons/react";
+import { ArrowLeft, CaretDown, MagnifyingGlass } from "@phosphor-icons/react";
 import { formatAmount, formatAmountExact, formatTimestamp, sameAddress, truncateAddress } from "@/lib/format";
 import { describeRole, PHASE_META } from "@/lib/vaultState";
 import { shortErrorText } from "@/lib/errors";
@@ -344,8 +344,6 @@ export function VaultDetail() {
           <div className="flex flex-col gap-6">
             {participants}
             {execution}
-            {watchlist}
-            {reminders}
           </div>
           <div className="flex flex-col gap-6">
             <OwnerPanel
@@ -369,13 +367,18 @@ export function VaultDetail() {
               />
             )}
           </div>
-          <div className="flex flex-col gap-6">
-            {execution}
-            {watchlist}
-            {reminders}
-          </div>
+          <div className="flex flex-col gap-6">{execution}</div>
         </div>
       )}
+
+      {/* --- Secondary material, deferred ---}
+          Token watchlist and reminders matter to a owner tuning the setup, not
+          to someone answering "is this vault safe right now". Collapsed by
+          default so the page ends at the answer instead of at history. */}
+      <MoreVaultDetails>
+        {watchlist}
+        {reminders}
+      </MoreVaultDetails>
 
       {/* Full width: event descriptions are sentences, and a half-width column
           would wrap every one of them onto three lines. */}
@@ -387,6 +390,29 @@ export function VaultDetail() {
 
       <TransactionDialog tx={actions.tx} chainId={wallet.chainId} />
     </div>
+  );
+}
+
+/**
+ * Deferred secondary panels.
+ *
+ * A disclosure rather than tabs: the content stays in the document for find-
+ * in-page and screen readers, and the closed state costs one row instead of
+ * two screens. Native details/summary, so it works without JS state.
+ */
+function MoreVaultDetails({ children }: { children: React.ReactNode }) {
+  return (
+    <details className="group">
+      <summary className="flex min-h-[44px] w-fit cursor-pointer list-none items-center gap-1.5 rounded px-1 text-[13px] font-medium text-text-dim transition-colors duration-150 hover:text-text [&::-webkit-details-marker]:hidden">
+        More vault details
+        <CaretDown
+          size={13}
+          aria-hidden
+          className="transition-transform duration-200 group-open:rotate-180"
+        />
+      </summary>
+      <div className="mt-6 flex flex-col gap-6">{children}</div>
+    </details>
   );
 }
 

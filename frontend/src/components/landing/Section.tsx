@@ -20,7 +20,6 @@ import { useReveal } from "@/hooks/useReveal";
  */
 export function Section({
   id,
-  index,
   eyebrow,
   title,
   lede,
@@ -48,14 +47,14 @@ export function Section({
         className,
       )}
     >
-      <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
+      <div className="mx-auto max-w-[1520px] px-5 sm:px-8">
         <div
           ref={ref}
           className="reveal lg:grid lg:grid-cols-12 lg:items-end lg:gap-x-16"
         >
           <div className="lg:col-span-7">
-            <Eyebrow index={index}>{eyebrow}</Eyebrow>
-            <h2 className="display mt-6 max-w-[24ch] text-[clamp(1.6rem,3.2vw,2.35rem)] text-text">
+            <Eyebrow>{eyebrow}</Eyebrow>
+            <h2 className="display mt-5 max-w-[22ch] text-[clamp(2rem,4vw,3.75rem)] text-text">
               {title}
             </h2>
           </div>
@@ -66,7 +65,7 @@ export function Section({
             </p>
           )}
         </div>
-        {children && <div className="mt-12 sm:mt-14">{children}</div>}
+        {children && <div className="mt-8 sm:mt-10">{children}</div>}
       </div>
     </section>
   );

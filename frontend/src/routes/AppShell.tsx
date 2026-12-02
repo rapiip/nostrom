@@ -10,18 +10,7 @@ import { GetBotLink, LowBalanceNotice } from "@/components/web3/FundWallet";
 import { WalletEventToasts } from "@/components/web3/WalletEventToasts";
 import { ErrorBoundary } from "@/components/ui/ErrorBoundary";
 import { Notice, Skeleton } from "@/components/ui/Panel";
-
-/**
- * Application shell.
- *
- * Shares the landing page's palette, type and spacing exactly; the app is the
- * same document continued, not a separate product. Navigation is a horizontal
- * rail rather than a sidebar because the console has four destinations, and a
- * sidebar for four links wastes the width that vault tables need.
- *
- * Global network problems are surfaced here, once, instead of being repeated in
- * every page.
- */
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
 
 const NAV = [
   { to: "/app", label: "Vaults", icon: Vault, end: true },
@@ -35,7 +24,7 @@ export function AppShell() {
   const { pathname } = useLocation();
 
   return (
-    <div className="flex min-h-dvh flex-col bg-ink-950">
+    <div className="flex min-h-dvh flex-col bg-ink-950 lg:flex-row">
       <WalletEventToasts />
       <a
         href="#app-main"
@@ -44,79 +33,35 @@ export function AppShell() {
         Skip to content
       </a>
 
-      <header className="sticky top-0 z-40 border-b border-line bg-ink-950/94 backdrop-blur-sm">
-        <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
-          <div className="flex h-16 items-center gap-4">
-            <Link
-              to="/"
-              className="flex h-11 shrink-0 items-center gap-2.5 no-underline"
-              aria-label="Nostrom overview"
-              title="Back to the Nostrom overview"
-            >
-              <Logo className="h-4 w-auto text-white" />
-              <span className="font-display text-[15px] font-semibold tracking-[-0.01em] text-text">
-                Nostrom
-              </span>
-            </Link>
-
-            <span className="hidden h-5 w-px bg-line-strong md:block" aria-hidden />
-
-            {/* Inline rail from md up. Below that the four destinations get a
-                row of their own: squeezed next to the wallet button they were
-                clipped mid-word ("+ Cr") at 375px, and a horizontally scrolling
-                strip hid two of four destinations with no cue they existed. */}
-            <nav aria-label="Console" className="hidden min-w-0 items-center gap-0.5 md:flex">
-              {NAV.map(({ to, label, icon: Icon, end }) => (
-                <NavLink
-                  key={to}
-                  to={to}
-                  end={end}
-                  className={({ isActive }) =>
-                    clsx(
-                      "inline-flex min-h-[40px] shrink-0 cursor-pointer items-center gap-1.5 rounded px-2.5 text-[13px] no-underline transition-all duration-150",
-                      isActive
-                        ? "border border-line-strong/70 bg-ink-850 text-text shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]"
-                        : "border border-transparent text-text-dim hover:bg-ink-900 hover:text-text",
-                    )
-                  }
-                >
-                  <Icon size={14} aria-hidden />
-                  {label}
-                </NavLink>
-              ))}
-            </nav>
-
-            <div className="ml-auto flex shrink-0 items-center gap-2">
-              <ConnectButton size="sm" />
-            </div>
-          </div>
+      <aside className="workspace-nav">
+        <Link to="/" className="flex min-h-11 items-center gap-2.5 text-text" aria-label="Nostrom overview">
+          <Logo className="h-5 w-auto" />
+          <span className="font-display text-2xl font-semibold tracking-tight">Nostrom</span>
+        </Link>
+        <div className="workspace-wallet flex items-center gap-1">
+          <ThemeToggle />
+          <ConnectButton size="sm" />
         </div>
-
-        <nav
-          aria-label="Console"
-          className="grid grid-cols-4 border-t border-line md:hidden"
-        >
+        <nav aria-label="Console" className="workspace-links">
           {NAV.map(({ to, label, icon: Icon, end }) => (
-            <NavLink
-              key={to}
-              to={to}
-              end={end}
-              className={({ isActive }) =>
-                clsx(
-                  "relative flex min-h-[52px] cursor-pointer flex-col items-center justify-center gap-1 text-[11px] no-underline transition-colors duration-150",
-                  "after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:rounded-full after:transition-colors",
-                  isActive
-                    ? "text-text after:bg-signal"
-                    : "text-text-dim after:bg-transparent hover:text-text",
-                )
-              }
-            >
-              <Icon size={17} aria-hidden />
+            <NavLink key={to} to={to} end={end} className={({ isActive }) => clsx("workspace-link", isActive && "active")}>
+              <Icon size={18} aria-hidden />
               {label}
             </NavLink>
           ))}
         </nav>
-      </header>
+        <Link to="/reference" className="mt-auto hidden border-t border-line pt-5 text-sm text-text-dim lg:block">Protocol reference ↗</Link>
+      </aside>
+      <div className="flex min-w-0 flex-1 flex-col">
+        <header className="hidden h-[76px] items-center justify-between gap-4 border-b border-line px-8 lg:flex">
+          <p className="label">Vault console <span className="mx-2" aria-hidden>/</span>
+            <span className="text-text">{NAV.find((item) => pathname === item.to)?.label ?? "Vault detail"}</span>
+          </p>
+          <div className="flex items-center gap-2">
+            <ThemeToggle />
+            <ConnectButton size="sm" />
+          </div>
+        </header>
 
       {/* Global banners. Testnet is stated plainly so nobody mistakes a test
           vault for a real one, and a missing factory is a configuration fact
@@ -146,7 +91,7 @@ export function AppShell() {
         </div>
       )}
 
-      <main id="app-main" className="mx-auto w-full max-w-[1240px] flex-1 px-5 py-8 sm:px-8 sm:py-10">
+      <main id="app-main" tabIndex={-1} className="mx-auto w-full max-w-[1240px] flex-1 px-5 py-8 sm:px-8 sm:py-10">
         {/* Route-level containment. Keyed by path so navigating away from a
             broken screen clears the error, and the shell (nav, wallet) stays
             usable either way. The inner Suspense keeps the header in place while
@@ -180,6 +125,7 @@ export function AppShell() {
           </div>
         </div>
       </footer>
+      </div>
     </div>
   );
 }

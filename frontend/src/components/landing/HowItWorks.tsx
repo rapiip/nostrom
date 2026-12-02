@@ -50,9 +50,9 @@ const STEPS = [
 ];
 
 const TONES = {
-  signal: { dot: "bg-signal", text: "text-signal", border: "border-signal" },
-  warn: { dot: "bg-warn", text: "text-warn", border: "border-warn" },
-  danger: { dot: "bg-danger", text: "text-danger", border: "border-danger" },
+  signal: { dot: "bg-signal", border: "border-signal" },
+  warn: { dot: "bg-warn", border: "border-warn" },
+  danger: { dot: "bg-danger", border: "border-danger" },
 };
 
 export function HowItWorks() {
@@ -66,40 +66,32 @@ export function HowItWorks() {
       title="Four steps, and only the first one needs you."
       lede="You set the vault up once. After that your agent keeps it alive, the chain keeps time, and whoever happens to be watching can finish the job. That last part is the point: the rescue works precisely when you are not around."
     >
-      <ol ref={ref} className="relative">
-        {/* The timeline rail. */}
-        <span
-          className="absolute top-2 bottom-2 left-[7px] w-px bg-line-strong sm:left-[9px]"
-          aria-hidden
-        />
-
-        {STEPS.map((step, i) => {
+      <ol ref={ref} className="grid gap-x-10 gap-y-8 lg:grid-cols-2">
+        {STEPS.map((step) => {
           const tone = TONES[step.tone];
           return (
-            <li key={step.n} className={clsx("reveal relative pl-9 sm:pl-12", i > 0 && "mt-8")}>
-              {/* Node on the rail. */}
-              <span
-                className={clsx(
-                  "absolute top-3 left-0 flex size-[15px] items-center justify-center rounded-full border bg-ink-950 sm:top-2.5 sm:size-[19px]",
-                  tone.border,
-                )}
-                aria-hidden
-              >
-                <span className={clsx("size-1.5 rounded-full sm:size-2", tone.dot)} />
-              </span>
-
-              {/* No hover treatment: the step is not clickable, and a hover tint
-                  on static content is a false affordance. */}
+            <li key={step.n} className="reveal border-t border-line-strong pt-4">
               <div className="py-2">
                 <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1.5">
                   {/* Number and title stay together; only the function tag may
                       drop to its own line. Wrapping them independently left a
                       lone "04" above its title on narrow screens. */}
-                  <div className="flex min-w-0 items-baseline gap-3">
-                    <span className={clsx("tnum shrink-0 text-[11px] font-medium font-mono", tone.text)}>
+                  <div className="flex min-w-0 items-center gap-2.5">
+                    {/* Phase node. The step's colour is the protocol phase it
+                        depicts, nothing else. */}
+                    <span
+                      className={clsx(
+                        "flex size-[15px] shrink-0 items-center justify-center rounded-full border bg-ink-950 sm:size-[19px]",
+                        tone.border,
+                      )}
+                      aria-hidden
+                    >
+                      <span className={clsx("size-1.5 rounded-full sm:size-2", tone.dot)} />
+                    </span>
+                    <span className="tnum shrink-0 text-[11px] font-medium font-mono text-text-faint">
                       {step.n}
                     </span>
-                    <h3 className="text-[17px] font-medium tracking-[-0.01em] text-text">
+                    <h3 className="font-display text-2xl font-semibold tracking-tight text-text">
                       {step.title}
                     </h3>
                   </div>
@@ -116,12 +108,7 @@ export function HowItWorks() {
                     {step.body}
                   </p>
 
-                  <p
-                    className={clsx(
-                      "border-l-2 pl-3.5 text-[13px] leading-relaxed text-text-faint lg:col-span-5",
-                      tone.border,
-                    )}
-                  >
+                  <p className="border-l border-line pl-3.5 text-[13px] leading-relaxed text-text-faint lg:col-span-5">
                     {step.detail}
                   </p>
                 </div>

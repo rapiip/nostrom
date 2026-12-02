@@ -105,10 +105,10 @@ export function Problem() {
             ))}
           </dl>
 
-          <div className="mt-8 rounded-r-md border-l-2 border-signal bg-signal/[0.04] p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.02)]">
+          <div className="mt-8 rounded-md border border-line bg-ink-900/60 p-5">
             <p className="max-w-[48ch] text-[15px] leading-[1.65] text-text">
               Every one of these needs a living participant to act. Nostrom inverts that: the absence
-              of action <span className="font-medium text-signal">is</span> the trigger, and the party who acts
+              of action <span className="font-medium">is</span> the trigger, and the party who acts
               on it does not need to be you.
             </p>
           </div>

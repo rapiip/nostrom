@@ -1,52 +1,23 @@
 @import "tailwindcss";
 
-/* ===========================================================================
-   NOSTROM DESIGN SYSTEM
-   ---------------------------------------------------------------------------
-   The visual language is derived from what the protocol actually does: a
-   countdown that must be continuously reset by a proof-of-life signal.
-
-     - Instrument-panel base. Near-black, hairline rules, no gradients.
-     - Colour is SEMANTIC, never decorative:
-         signal (green) = agent alive
-         amber          = grace period running low
-         red            = heartbeat lapsed / switch fired
-     - Monospace for every piece of on-chain data (addresses, amounts, times)
-       so digits align in columns and hashes are legible.
-     - Tight radii and 1px borders. Hierarchy comes from type and space, not
-       from stacked cards and shadows.
-
-   Shared verbatim by the landing page and the vault console.
-   =========================================================================== */
-
+/* Warm paper surfaces for the public manual and vault workspace. */
 @theme {
-  /* --- Surfaces (darkest to lightest) --- */
-  --color-ink-950: #08090a; /* page */
-  --color-ink-900: #0c0e10; /* section / panel */
-  --color-ink-850: #111417; /* raised panel */
-  --color-ink-800: #16191d; /* input, inset */
-  --color-ink-750: #1c2024; /* hover on raised */
-
-  /* --- Hairlines --- */
-  --color-line: #1d2226;
-  --color-line-strong: #2b3238;
-
-  /* --- Text ---
-     text-faint is the lightest tier and is used for 11px labels and hints, so it
-     must still clear 4.5:1 against every surface it lands on (ink-950 through
-     ink-800). Measured: 5.3:1 on ink-950, 4.7:1 on ink-800. Do not darken it
-     without re-measuring. */
-  --color-text: #e8eaeb;
-  --color-text-dim: #949ca3;
-  --color-text-faint: #7d858c;
-
-  /* --- Semantic status --- */
-  --color-signal: #84dfac; /* ALIVE — also the single brand accent */
-  --color-signal-dim: #2f6b4d;
-  --color-warn: #e3b341; /* grace low */
-  --color-warn-dim: #6b5321;
-  --color-danger: #e5534b; /* lapsed / triggered */
-  --color-danger-dim: #6b2a26;
+  --color-ink-950: #f6f4ec;
+  --color-ink-900: #fffef8;
+  --color-ink-850: #efeee4;
+  --color-ink-800: #e8e8dc;
+  --color-ink-750: #dfdfd2;
+  --color-line: #cfcec1;
+  --color-line-strong: #8b9081;
+  --color-text: #171d18;
+  --color-text-dim: #454e45;
+  --color-text-faint: #576051;
+  --color-signal: #145b39;
+  --color-signal-dim: #67866b;
+  --color-warn: #865100;
+  --color-warn-dim: #b18a4d;
+  --color-danger: #a22e26;
+  --color-danger-dim: #bd8178;
 
   /* --- Partner brand ---
      BOT Chain's brand green, used only for the "Built on BOT Chain" attribution
@@ -74,6 +45,43 @@
 
   /* --- Motion --- */
   --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-ink-950: #08090a;
+  --color-ink-900: #0c0e10;
+  --color-ink-850: #111417;
+  --color-ink-800: #16191d;
+  --color-ink-750: #1c2024;
+  --color-line: #262c31;
+  --color-line-strong: #53606a;
+  --color-text: #e8eaeb;
+  --color-text-dim: #a2abb2;
+  --color-text-faint: #909aa2;
+  --color-signal: #84dfac;
+  --color-signal-dim: #44795f;
+  --color-warn: #e3b341;
+  --color-warn-dim: #8b713d;
+  --color-danger: #ff837b;
+  --color-danger-dim: #914942;
+}
+
+.theme-toggle {
+  width: 40px;
+  min-height: 44px;
+  padding-inline: 0;
+  flex: none;
+}
+
+[data-theme="dark"] .instrument {
+  background: #161b1e;
+  border-color: #343e44;
+  box-shadow: inset 0 2px 0 #373e42, 0 3px 0 #050607;
 }
 
 /* ===========================================================================
@@ -370,4 +378,63 @@
     animation: none;
     opacity: 0.4;
   }
+}
+
+.instrument {
+  --color-ink-950: #101711;
+  --color-ink-900: #101713;
+  --color-line: #35453a;
+  --color-line-strong: #526457;
+  --color-text: #eef4e9;
+  --color-text-dim: #c3cbbe;
+  --color-text-faint: #a8b7a8;
+  --color-signal: #91e4a7;
+  --color-warn: #f4ca75;
+  --color-danger: #ff9990;
+  background: #303630;
+  color: var(--color-text);
+  border: 1px solid #171d18;
+  border-radius: 18px;
+  box-shadow: inset 0 2px 0 #61685d, 0 3px 0 #161b17;
+  padding: clamp(14px, 2vw, 28px);
+}
+.instrument-heading {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 16px; font: 500 clamp(16px, 1.6vw, 24px) var(--font-mono);
+}
+.instrument-heading i {
+  width: 46px; height: 13px;
+  background: repeating-linear-gradient(90deg, #161c18 0 4px, transparent 4px 9px);
+}
+.hero-specs {
+  display: grid; grid-template-columns: repeat(3, minmax(0,1fr));
+  border-block: 1px solid var(--color-text);
+  margin: clamp(32px,5vw,80px) 0; padding: 18px 0;
+}
+.hero-specs div + div { border-left: 1px solid var(--color-line-strong); padding-left: 8%; }
+.hero-specs dt { font: 500 11px var(--font-mono); text-transform: uppercase; letter-spacing: .12em; color: var(--color-text-dim); }
+.hero-specs dd { margin-top: 6px; font: 600 clamp(20px,2.5vw,38px)/1.1 var(--font-display); letter-spacing: -.04em; }
+@media (max-width: 600px) {
+  .hero-specs { grid-template-columns: 1fr; padding: 3px 0; }
+  .hero-specs div, .hero-specs div + div { display: flex; align-items: baseline; justify-content: space-between; border: 0; padding: 9px 0; gap: 12px; }
+  .hero-specs div + div { border-top: 1px solid var(--color-line); }
+  .hero-specs dd { margin: 0; }
+}
+
+.workspace-nav {
+  position: sticky; top: 0; z-index: 40; background: var(--color-ink-850);
+  border-bottom: 1px solid var(--color-line); padding: 8px 20px 0;
+  display: grid; grid-template-columns: 1fr auto; align-items: center;
+}
+.workspace-links { display: grid; grid-template-columns: repeat(4,1fr); grid-column: 1/-1; margin-top: 6px; }
+.workspace-link { display: flex; min-height: 44px; align-items: center; justify-content: center; gap: 6px; font-size: 13px; color: var(--color-text-dim); }
+.workspace-link:hover { background: var(--color-ink-800); }
+.workspace-link.active { color: var(--color-signal); box-shadow: inset 0 -2px var(--color-signal); font-weight: 600; }
+#app-main h1 { font-family: var(--font-display); font-size: clamp(1.85rem,3vw,3.1rem); letter-spacing: -.045em; line-height: 1.08; }
+@media (min-width:1024px) {
+  .workspace-nav { flex: 0 0 clamp(190px,16vw,246px); height: 100dvh; display: flex; flex-direction: column; align-items: stretch; padding: 16px 18px 26px; border: 0; border-right: 1px solid var(--color-line); }
+  .workspace-links { display:flex; flex-direction:column; gap:4px; border-top:1px solid var(--color-line); padding-top:24px; margin-top:16px; }
+  .workspace-link { justify-content:flex-start; padding:0 14px; gap:12px; font-size:15px; }
+  .workspace-link.active { color:var(--color-ink-950); background:var(--color-signal); box-shadow:none; }
+  .workspace-wallet { display:none; }
 }

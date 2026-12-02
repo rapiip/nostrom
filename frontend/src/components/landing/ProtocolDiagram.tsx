@@ -1018,7 +1018,7 @@ export function ProtocolDiagram({ className }: { className?: string }) {
 
         <canvas
           ref={canvasRef}
-          className="block h-[200px] w-full sm:h-[264px]"
+          className="block h-[200px] w-full sm:h-[clamp(264px,20vw,330px)]"
           role="img"
           aria-label="Animated diagram of the Nostrom protocol lifecycle: an agent's heartbeat keeps a countdown full; when the heartbeat stops the countdown drains to zero and the treasury is evacuated to a recovery address."
         />
@@ -1046,7 +1046,7 @@ export function ProtocolDiagram({ className }: { className?: string }) {
           opacity, because opacity composites toward the background and silently
           drops small text under the 4.5:1 contrast floor. */}
       <figcaption className="mt-5">
-        <ol className="grid gap-y-3 sm:grid-cols-4 sm:gap-x-2 sm:gap-y-0">
+        <ol className="grid grid-cols-2 gap-y-3 sm:grid-cols-4 sm:gap-x-2 sm:gap-y-0">
           {STAGE_ORDER.map((s, i) => {
             const state: "past" | "active" | "future" =
               i < index ? "past" : i === index ? "active" : "future";
