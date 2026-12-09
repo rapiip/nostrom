@@ -266,9 +266,10 @@
     }
   }
 
-  /* Scroll reveal. Applied by an IntersectionObserver adding .in-view. */
+  /* Scroll reveal. Keep a tiny initial opacity so screen readers and fast
+     scanners always perceive section headings before intersection fires. */
   .reveal {
-    opacity: 0;
+    opacity: 0.01;
     transform: translateY(14px);
     transition:
       opacity 0.6s var(--ease-out-quint),

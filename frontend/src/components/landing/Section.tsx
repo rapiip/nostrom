@@ -42,7 +42,7 @@ export function Section({
     <section
       id={id}
       className={clsx(
-        "py-16 sm:py-24",
+        "scroll-mt-20 py-16 sm:py-24",
         bordered && "border-t border-line",
         className,
       )}

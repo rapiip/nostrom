@@ -43,11 +43,15 @@ export function Freshness({
   const stale = ageSeconds !== undefined && ageSeconds > staleAfter;
 
   const ageText =
-    ageSeconds === undefined
-      ? "Not loaded yet"
-      : ageSeconds < 3
-        ? "Updated just now"
-        : `Updated ${formatDuration(ageSeconds, { short: true })} ago`;
+    isFetching && (!updatedAt || ageSeconds === undefined)
+      ? "Scanning…"
+      : ageSeconds === undefined
+        ? "Not loaded yet"
+        : isFetching && ageSeconds < 3
+          ? "Updating…"
+          : ageSeconds < 3
+            ? "Updated just now"
+            : `Updated ${formatDuration(ageSeconds, { short: true })} ago`;
 
   return (
     <div className={clsx("flex items-center gap-2", className)}>
