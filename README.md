@@ -95,6 +95,8 @@ npm run gas                 # gas report
 npm run demo                # standalone lifecycle walkthrough, ~5 seconds
 ```
 
+> **Windows note:** Always run Hardhat and Vitest from an uppercase drive path (for example `Set-Location "D:\VScode\botchain"`). Lowercase drive letters (`d:\...`) can cause Windows path-casing mismatches in Vitest and Hardhat module singletons.
+
 `npm run demo` deploys a vault with a 60-second timeout, funds it, sends healthy
 heartbeats, lets the agent die, and has an unrelated third party rescue the funds.
 It is the fastest way to see the protocol work.

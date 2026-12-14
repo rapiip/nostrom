@@ -101,6 +101,28 @@ export function Nav() {
   }, [mobileOpen]);
 
   /** In-page anchor on the landing route, router link anywhere else. */
+  const handleSectionClick = (id: string, onClick?: () => void) => (e: React.MouseEvent) => {
+    onClick?.();
+    if (!onLanding) return;
+    const target = document.getElementById(id);
+    if (!target) return;
+    e.preventDefault();
+    if (document.body.style.overflow === "hidden") {
+      document.body.style.overflow = "";
+    }
+    const nextHash = `#${id}`;
+    if (window.location.hash !== nextHash) {
+      window.history.pushState(null, "", nextHash);
+    }
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    requestAnimationFrame(() => {
+      target.scrollIntoView({
+        behavior: prefersReduced ? "auto" : "smooth",
+        block: "start",
+      });
+    });
+  };
+
   const sectionLink = (
     id: string,
     label: string,
@@ -109,7 +131,7 @@ export function Nav() {
   ) => {
     const isActive = onLanding && active === id;
     const common = {
-      onClick,
+      onClick: handleSectionClick(id, onClick),
       className: className(isActive),
       "aria-current": isActive ? ("location" as const) : undefined,
     };

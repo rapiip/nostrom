@@ -17,8 +17,8 @@ export function Hero() {
             anyone can send the vault’s funds to the recovery wallet you chose.
           </p>
           <div className="mt-7 flex flex-wrap items-center gap-5">
-            <ButtonRouterLink to="/app/new" variant="primary" size="lg" iconRight={<ArrowUpRight size={17} />}>Create a vault</ButtonRouterLink>
-            <a href="#how" className="inline-flex min-h-11 items-center gap-2 text-sm font-medium underline underline-offset-4">How it works <ArrowDown size={15} /></a>
+            <ButtonRouterLink to="/app/new" variant="primary" size="lg" iconRight={<ArrowUpRight size={17} aria-hidden="true" />}>Create a vault</ButtonRouterLink>
+            <a href="#how" className="inline-flex min-h-11 items-center gap-2 text-sm font-medium underline underline-offset-4">How it works <ArrowDown size={15} aria-hidden="true" /></a>
           </div>
         </div>
         <div className="instrument min-w-0">
